@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Arial,sans-serif; }
+body { width:1200px; height:800px; background:#F1F5F9; display:flex; }
+.sidebar {
+  width:220px; min-height:800px; background:#1a2e4a; display:flex; flex-direction:column;
+}
+.sidebar-logo { padding:24px 20px 20px; border-bottom:1px solid rgba(255,255,255,0.1); }
+.sidebar-logo .icon { font-size:28px; }
+.sidebar-logo .name { font-size:15px; font-weight:700; color:#fff; margin-top:4px; }
+.sidebar-logo .sub { font-size:10px; color:#94a3b8; letter-spacing:1px; text-transform:uppercase; }
+.nav { flex:1; padding:16px 0; }
+.nav-item { display:flex; align-items:center; gap:12px; padding:11px 20px; color:#cbd5e1; font-size:13px; font-weight:500; }
+.nav-item.active { background:rgba(37,99,235,0.3); color:#fff; border-left:3px solid #3B82F6; }
+.nav-item .ico { font-size:16px; width:20px; text-align:center; }
+.user-box { padding:16px 20px; border-top:1px solid rgba(255,255,255,0.1); display:flex; gap:10px; align-items:center; }
+.uavatar { width:32px; height:32px; border-radius:50%; background:#2563EB; display:flex; align-items:center; justify-content:center; color:#fff; font-size:13px; font-weight:700; }
+.uname { font-size:12px; color:#fff; font-weight:600; }
+.urole { font-size:10px; color:#94a3b8; }
+.main { flex:1; display:flex; flex-direction:column; }
+.topbar { background:#fff; padding:14px 28px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #e2e8f0; }
+.topbar h1 { font-size:18px; font-weight:700; color:#1a2e4a; }
+.content { padding:24px 28px; flex:1; }
+
+/* alert banner */
+.alert-banner {
+  background:#FEF2F2; border:1.5px solid #FCA5A5; border-radius:10px;
+  padding:12px 18px; display:flex; align-items:center; gap:10px;
+  margin-bottom:20px; font-size:13px; color:#991B1B; font-weight:600;
+}
+
+.toolbar { display:flex; gap:12px; margin-bottom:18px; align-items:center; }
+.search { flex:1; padding:9px 14px; border:1.5px solid #d1d5db; border-radius:8px; font-size:13px; color:#374151; background:#fff; }
+.btn-primary { padding:9px 18px; background:#2563EB; color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:700; }
+.btn-sec { padding:9px 16px; border:1.5px solid #d1d5db; border-radius:8px; font-size:12px; color:#374151; background:#fff; }
+
+table { width:100%; border-collapse:collapse; font-size:12.5px; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,0.07); }
+thead th { background:#f8fafc; color:#374151; font-weight:700; padding:11px 14px; text-align:left; border-bottom:1px solid #e2e8f0; }
+tbody td { padding:11px 14px; border-bottom:1px solid #f1f5f9; color:#374151; vertical-align:middle; }
+tbody tr.critical { background:#FFF7F7; }
+
+/* progress bar */
+.prog-wrap { width:120px; height:10px; background:#e5e7eb; border-radius:10px; overflow:hidden; display:inline-block; vertical-align:middle; }
+.prog-fill { height:100%; border-radius:10px; }
+.prog-ok { background:#34D399; }
+.prog-warn { background:#F59E0B; }
+.prog-crit { background:#EF4444; }
+
+.badge-crit { background:#FEE2E2; color:#DC2626; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; }
+.badge-ok { background:#D1FAE5; color:#065F46; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; }
+.badge-warn { background:#FEF3C7; color:#92400E; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; }
+
+.actions { display:flex; gap:6px; }
+.act-btn { padding:4px 10px; border-radius:6px; font-size:11px; font-weight:600; cursor:pointer; border:none; }
+.act-in { background:#D1FAE5; color:#065F46; }
+.act-out { background:#FEE2E2; color:#DC2626; }
+.act-hist { background:#EFF6FF; color:#1D4ED8; }
+</style>
+</head>
+<body>
+<div class="sidebar">
+  <div class="sidebar-logo">
+    <div class="icon">🪵</div>
+    <div class="name">SGI-PE</div>
+    <div class="sub">Moldura Cortada</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-item"><span class="ico">📊</span> Dashboard</div>
+    <div class="nav-item"><span class="ico">👥</span> Clientes</div>
+    <div class="nav-item"><span class="ico">🏭</span> Fornecedores</div>
+    <div class="nav-item active"><span class="ico">📦</span> Estoque</div>
+    <div class="nav-item"><span class="ico">📋</span> Pedidos</div>
+    <div class="nav-item"><span class="ico">📄</span> Relatórios</div>
+    <div class="nav-item"><span class="ico">👤</span> Usuários</div>
+    <div class="nav-item"><span class="ico">🔒</span> Config. LGPD</div>
+    <div class="nav-item"><span class="ico">🕵️</span> Log de Auditoria</div>
+  </nav>
+  <div class="user-box">
+    <div class="uavatar">J</div>
+    <div><div class="uname">Junio César</div><div class="urole">Administrador</div></div>
+  </div>
+</div>
+<div class="main">
+  <div class="topbar">
+    <h1>Controle de Estoque</h1>
+    <div style="display:flex;gap:10px;">
+      <button class="btn-sec">📄 Histórico geral</button>
+      <button class="btn-primary">+ Registrar entrada</button>
+    </div>
+  </div>
+  <div class="content">
+    <div class="alert-banner">
+      ⚠️ &nbsp;3 materiais estão abaixo do nível mínimo de estoque e precisam de reposição urgente.
+    </div>
+    <div class="toolbar">
+      <input class="search" type="text" placeholder="🔍  Buscar material, unidade ou fornecedor..."/>
+      <div class="btn-sec">🔽 Filtrar por fornecedor</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Código</th><th>Material</th><th>Unidade</th><th>Saldo atual</th><th>Mínimo</th><th>Nível</th><th>Fornecedor</th><th>Status</th><th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="critical">
+          <td>M001</td><td><b>MDF 15mm (folha)</b></td><td>Folhas</td><td>4</td><td>20</td>
+          <td><div class="prog-wrap"><div class="prog-fill prog-crit" style="width:20%"></div></div></td>
+          <td>Madeireira Norte</td>
+          <td><span class="badge-crit">🔴 Crítico</span></td>
+          <td><div class="actions"><button class="act-btn act-in">↑ Entrada</button><button class="act-btn act-hist">🕒</button></div></td>
+        </tr>
+        <tr class="critical">
+          <td>M002</td><td><b>Cola PVA (galão 5L)</b></td><td>Galões</td><td>1</td><td>5</td>
+          <td><div class="prog-wrap"><div class="prog-fill prog-crit" style="width:20%"></div></div></td>
+          <td>Química Total</td>
+          <td><span class="badge-crit">🔴 Crítico</span></td>
+          <td><div class="actions"><button class="act-btn act-in">↑ Entrada</button><button class="act-btn act-hist">🕒</button></div></td>
+        </tr>
+        <tr>
+          <td>M003</td><td>Verniz Brilhante (3,6L)</td><td>Latas</td><td>6</td><td>8</td>
+          <td><div class="prog-wrap"><div class="prog-fill prog-warn" style="width:50%"></div></div></td>
+          <td>Tintas Souza</td>
+          <td><span class="badge-warn">🟡 Atenção</span></td>
+          <td><div class="actions"><button class="act-btn act-in">↑ Entrada</button><button class="act-btn act-out">↓ Saída</button><button class="act-btn act-hist">🕒</button></div></td>
+        </tr>
+        <tr>
+          <td>M004</td><td>Parafuso 4x40mm (cx 100)</td><td>Caixas</td><td>22</td><td>10</td>
+          <td><div class="prog-wrap"><div class="prog-fill prog-ok" style="width:88%"></div></div></td>
+          <td>Ferr. Central</td>
+          <td><span class="badge-ok">🟢 Normal</span></td>
+          <td><div class="actions"><button class="act-btn act-in">↑ Entrada</button><button class="act-btn act-out">↓ Saída</button><button class="act-btn act-hist">🕒</button></div></td>
+        </tr>
+        <tr>
+          <td>M005</td><td>Lixa Grão 120 (folha)</td><td>Folhas</td><td>80</td><td>30</td>
+          <td><div class="prog-wrap"><div class="prog-fill prog-ok" style="width:100%"></div></div></td>
+          <td>Abrasivos MG</td>
+          <td><span class="badge-ok">🟢 Normal</span></td>
+          <td><div class="actions"><button class="act-btn act-in">↑ Entrada</button><button class="act-btn act-out">↓ Saída</button><button class="act-btn act-hist">🕒</button></div></td>
+        </tr>
+        <tr class="critical">
+          <td>M006</td><td><b>Perfil de alumínio 2m</b></td><td>Barras</td><td>3</td><td>15</td>
+          <td><div class="prog-wrap"><div class="prog-fill prog-crit" style="width:20%"></div></div></td>
+          <td>Alum. Brasil</td>
+          <td><span class="badge-crit">🔴 Crítico</span></td>
+          <td><div class="actions"><button class="act-btn act-in">↑ Entrada</button><button class="act-btn act-hist">🕒</button></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

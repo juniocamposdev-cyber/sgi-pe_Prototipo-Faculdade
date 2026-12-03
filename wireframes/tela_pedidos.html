@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Arial,sans-serif; }
+body { width:1200px; height:800px; background:#F1F5F9; display:flex; }
+.sidebar {
+  width:220px; min-height:800px; background:#1a2e4a; display:flex; flex-direction:column;
+}
+.sidebar-logo { padding:24px 20px 20px; border-bottom:1px solid rgba(255,255,255,0.1); }
+.sidebar-logo .icon { font-size:28px; }
+.sidebar-logo .name { font-size:15px; font-weight:700; color:#fff; margin-top:4px; }
+.sidebar-logo .sub { font-size:10px; color:#94a3b8; letter-spacing:1px; text-transform:uppercase; }
+.nav { flex:1; padding:16px 0; }
+.nav-item { display:flex; align-items:center; gap:12px; padding:11px 20px; color:#cbd5e1; font-size:13px; font-weight:500; }
+.nav-item.active { background:rgba(37,99,235,0.3); color:#fff; border-left:3px solid #3B82F6; }
+.nav-item .ico { font-size:16px; width:20px; text-align:center; }
+.user-box { padding:16px 20px; border-top:1px solid rgba(255,255,255,0.1); display:flex; gap:10px; align-items:center; }
+.uavatar { width:32px; height:32px; border-radius:50%; background:#2563EB; display:flex; align-items:center; justify-content:center; color:#fff; font-size:13px; font-weight:700; }
+.uname { font-size:12px; color:#fff; font-weight:600; }
+.urole { font-size:10px; color:#94a3b8; }
+.main { flex:1; display:flex; flex-direction:column; }
+.topbar { background:#fff; padding:14px 28px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #e2e8f0; }
+.topbar h1 { font-size:18px; font-weight:700; color:#1a2e4a; }
+.content { padding:24px 28px; flex:1; }
+.toolbar { display:flex; gap:12px; margin-bottom:20px; align-items:center; }
+.search { flex:1; padding:9px 14px; border:1.5px solid #d1d5db; border-radius:8px; font-size:13px; color:#374151; background:#fff; }
+.filter-btn { padding:9px 16px; border:1.5px solid #d1d5db; border-radius:8px; font-size:12px; color:#374151; background:#fff; display:flex; align-items:center; gap:6px; }
+.btn-primary { padding:9px 18px; background:#2563EB; color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; }
+.status-tabs { display:flex; gap:4px; margin-bottom:18px; }
+.tab { padding:7px 16px; border-radius:20px; font-size:12px; font-weight:600; cursor:pointer; color:#6b7280; background:#fff; border:1.5px solid #e2e8f0; }
+.tab.active { background:#2563EB; color:#fff; border-color:#2563EB; }
+table { width:100%; border-collapse:collapse; font-size:12.5px; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,0.07); }
+thead th { background:#f8fafc; color:#374151; font-weight:700; padding:11px 14px; text-align:left; border-bottom:1px solid #e2e8f0; }
+tbody td { padding:11px 14px; border-bottom:1px solid #f1f5f9; color:#374151; vertical-align:middle; }
+.badge-status { padding:4px 11px; border-radius:20px; font-size:11px; font-weight:600; }
+.s-analise { background:#FEF3C7; color:#92400E; }
+.s-producao { background:#DBEAFE; color:#1E40AF; }
+.s-concluido { background:#D1FAE5; color:#065F46; }
+.s-entregue { background:#F3F4F6; color:#374151; }
+.actions { display:flex; gap:6px; }
+.act-btn { padding:4px 10px; border-radius:6px; font-size:11px; font-weight:600; cursor:pointer; border:none; }
+.act-view { background:#EFF6FF; color:#1D4ED8; }
+.act-edit { background:#FEF3C7; color:#92400E; }
+.act-close { background:#D1FAE5; color:#065F46; }
+.pag { display:flex; align-items:center; gap:8px; margin-top:16px; justify-content:flex-end; font-size:12px; color:#6b7280; }
+.pag span { padding:5px 11px; border:1.5px solid #e2e8f0; border-radius:6px; cursor:pointer; }
+.pag span.cur { background:#2563EB; color:#fff; border-color:#2563EB; }
+</style>
+</head>
+<body>
+<div class="sidebar">
+  <div class="sidebar-logo">
+    <div class="icon">🪵</div>
+    <div class="name">SGI-PE</div>
+    <div class="sub">Moldura Cortada</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-item"><span class="ico">📊</span> Dashboard</div>
+    <div class="nav-item"><span class="ico">👥</span> Clientes</div>
+    <div class="nav-item"><span class="ico">🏭</span> Fornecedores</div>
+    <div class="nav-item"><span class="ico">📦</span> Estoque</div>
+    <div class="nav-item active"><span class="ico">📋</span> Pedidos</div>
+    <div class="nav-item"><span class="ico">📄</span> Relatórios</div>
+    <div class="nav-item"><span class="ico">👤</span> Usuários</div>
+    <div class="nav-item"><span class="ico">🔒</span> Config. LGPD</div>
+    <div class="nav-item"><span class="ico">🕵️</span> Log de Auditoria</div>
+  </nav>
+  <div class="user-box">
+    <div class="uavatar">J</div>
+    <div><div class="uname">Junio César</div><div class="urole">Administrador</div></div>
+  </div>
+</div>
+<div class="main">
+  <div class="topbar">
+    <h1>Gestão de Pedidos</h1>
+    <button class="btn-primary">+ Novo Pedido</button>
+  </div>
+  <div class="content">
+    <div class="toolbar">
+      <input class="search" type="text" placeholder="🔍  Buscar por cliente, nº do pedido ou status..."/>
+      <div class="filter-btn">📅 Período</div>
+      <div class="filter-btn">⬇ Exportar PDF</div>
+    </div>
+    <div class="status-tabs">
+      <div class="tab active">Todos (82)</div>
+      <div class="tab">Em análise (7)</div>
+      <div class="tab">Em produção (5)</div>
+      <div class="tab">Concluídos (28)</div>
+      <div class="tab">Entregues (42)</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Nº Pedido</th><th>Cliente</th><th>Data de abertura</th><th>Prazo</th><th>Valor total</th><th>Status</th><th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>#0042</b></td><td>Arte & Casa Decorações</td><td>18/11/2026</td><td>25/11/2026</td><td>R$ 1.200,00</td>
+          <td><span class="badge-status s-producao">Em produção</span></td>
+          <td><div class="actions"><button class="act-btn act-view">👁 Ver</button><button class="act-btn act-edit">✏ Editar</button></div></td>
+        </tr>
+        <tr>
+          <td><b>#0041</b></td><td>Decor Pirapora Ltda</td><td>17/11/2026</td><td>24/11/2026</td><td>R$ 850,00</td>
+          <td><span class="badge-status s-analise">Em análise</span></td>
+          <td><div class="actions"><button class="act-btn act-view">👁 Ver</button><button class="act-btn act-edit">✏ Editar</button></div></td>
+        </tr>
+        <tr>
+          <td><b>#0040</b></td><td>João da Silva</td><td>15/11/2026</td><td>22/11/2026</td><td>R$ 430,00</td>
+          <td><span class="badge-status s-concluido">Concluído</span></td>
+          <td><div class="actions"><button class="act-btn act-view">👁 Ver</button><button class="act-btn act-close">✔ Encerrar</button></div></td>
+        </tr>
+        <tr>
+          <td><b>#0039</b></td><td>Móveis Belo MG</td><td>14/11/2026</td><td>20/11/2026</td><td>R$ 2.100,00</td>
+          <td><span class="badge-status s-entregue">Entregue</span></td>
+          <td><div class="actions"><button class="act-btn act-view">👁 Ver</button></div></td>
+        </tr>
+        <tr>
+          <td><b>#0038</b></td><td>Loja Madeireira Sul</td><td>12/11/2026</td><td>19/11/2026</td><td>R$ 760,00</td>
+          <td><span class="badge-status s-entregue">Entregue</span></td>
+          <td><div class="actions"><button class="act-btn act-view">👁 Ver</button></div></td>
+        </tr>
+        <tr>
+          <td><b>#0037</b></td><td>Casa & Arte</td><td>10/11/2026</td><td>17/11/2026</td><td>R$ 920,00</td>
+          <td><span class="badge-status s-entregue">Entregue</span></td>
+          <td><div class="actions"><button class="act-btn act-view">👁 Ver</button></div></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="pag">
+      Página: <span class="cur">1</span><span>2</span><span>3</span><span>›</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
