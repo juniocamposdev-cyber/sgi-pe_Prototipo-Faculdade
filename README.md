@@ -179,8 +179,8 @@ O relatório técnico completo (`docs/ACE_II_Moldura_Cortada_FINAL.docx`) conté
 
 **Junio César Rodrigues Campos**  
 Bacharelado em Engenharia de Software — Centro Universitário Unintegracao 
-RA: 2......  
-📧 juniocamposifnmg@gmail.com  
+
+📧 juniocampos.dev@gmail.com  
 📍 Pirapora – MG
 
 ---
