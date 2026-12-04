@@ -178,8 +178,8 @@ O relatório técnico completo (`docs/ACE_II_Moldura_Cortada_FINAL.docx`) conté
 ## 👨‍💻 Autor
 
 **Junio César Rodrigues Campos**  
-Bacharelado em Engenharia de Software — EaD  
-RA: 202502073  
+Bacharelado em Engenharia de Software — Centro Universitário Unintegracao 
+RA: 2......  
 📧 juniocamposifnmg@gmail.com  
 📍 Pirapora – MG
 
