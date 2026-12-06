@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SGI-PE — Protótipo de Sistema de Gestão Integrada</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    min-height: 100vh;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+    border-bottom: 1px solid #1e40af44;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    background: #1e40af22;
+    border: 1px solid #3b82f6;
+    color: #93c5fd;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  header h1 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  header h1 span { color: #60a5fa; }
+  header p {
+    font-size: 15px;
+    color: #94a3b8;
+    max-width: 540px;
+    margin: 0 auto 28px;
+    line-height: 1.6;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .chip {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+  .chip strong { color: #e2e8f0; }
+  .stack-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px 24px 0;
+  }
+  .stack-badge {
+    background: #0f172a;
+    border: 1px solid #1e40af55;
+    color: #60a5fa;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 6px;
+  }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #60a5fa;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 20px;
+    margin-bottom: 56px;
+  }
+  .card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    display: block;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: #3b82f6;
+    box-shadow: 0 12px 32px #1e40af33;
+  }
+  .card-preview {
+    width: 100%;
+    height: 200px;
+    background: #0f172a;
+    overflow: hidden;
+    position: relative;
+    border-bottom: 1px solid #334155;
+  }
+  .card-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.3s;
+  }
+  .card:hover .card-preview img { transform: scale(1.03); }
+  .card-num {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #1e40af;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .card-body { padding: 20px; }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 6px;
+  }
+  .card-desc {
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    background: #0f172a;
+    border: 1px solid #334155;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .open-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #1e40af;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .card:hover .open-btn { background: #2563eb; }
+
+  .arch-box {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 56px;
+  }
+  .arch-box h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 20px;
+  }
+  .arch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+  }
+  .arch-item {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .arch-icon { font-size: 24px; margin-bottom: 8px; }
+  .arch-label {
+    font-size: 11px;
+    color: #60a5fa;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .arch-tech { font-size: 13px; color: #cbd5e1; font-weight: 600; }
+
+  .links-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .link-btn:hover { opacity: 0.85; }
+  .link-btn.github { background: #f1f5f9; color: #0f172a; }
+
+  footer {
+    border-top: 1px solid #1e293b;
+    text-align: center;
+    padding: 32px 24px;
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  footer a { color: #60a5fa; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">🎓 ACE II — Projeto de Extensão · 2026</div>
+  <h1><span>SGI-PE</span> — Sistema de Gestão Integrada</h1>
+  <p>Protótipo de alta fidelidade desenvolvido para a empresa <strong>Moldura Cortada</strong> (Pirapora–MG), com foco em automação de pedidos, controle de estoque e gestão de clientes.</p>
+  <div class="chips">
+    <div class="chip">👤 <strong>Junio Campos</strong> · RA 202102562</div>
+    <div class="chip">🏫 Engenharia de Software</div>
+    <div class="chip">🏢 Moldura Cortada · Pirapora–MG</div>
+  </div>
+  <div class="stack-row">
+    <span class="stack-badge">React.js</span>
+    <span class="stack-badge">Tailwind CSS</span>
+    <span class="stack-badge">Node.js</span>
+    <span class="stack-badge">Express.js</span>
+    <span class="stack-badge">PostgreSQL</span>
+    <span class="stack-badge">JWT + 2FA</span>
+    <span class="stack-badge">Chart.js</span>
+  </div>
+</header>
+
+<main>
+
+  <p class="section-title">📱 Telas do Protótipo</p>
+
+  <div class="cards">
+
+    <a class="card" href="wireframes/tela_login.html">
+      <div class="card-preview">
+        <span class="card-num">01</span>
+        <img src="wireframes/tela_login.png" alt="Tela de Login">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Tela de Login</div>
+        <div class="card-desc">Autenticação segura com 2FA via e-mail. Controle de acesso por perfil (Admin / Operador).</div>
+        <div class="card-footer">
+          <div class="card-tags"><span class="tag">JWT</span><span class="tag">bcrypt</span><span class="tag">2FA</span></div>
+          <span class="open-btn">Abrir ▶</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="wireframes/tela_dashboard.html">
+      <div class="card-preview">
+        <span class="card-num">02</span>
+        <img src="wireframes/tela_dashboard.png" alt="Dashboard">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Dashboard Gerencial</div>
+        <div class="card-desc">Visão geral com KPIs, faturamento mensal (Chart.js), alertas de estoque e pedidos recentes.</div>
+        <div class="card-footer">
+          <div class="card-tags"><span class="tag">Chart.js</span><span class="tag">KPIs</span><span class="tag">Alertas</span></div>
+          <span class="open-btn">Abrir ▶</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="wireframes/tela_pedidos.html">
+      <div class="card-preview">
+        <span class="card-num">03</span>
+        <img src="wireframes/tela_pedidos.png" alt="Gestão de Pedidos">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Gestão de Pedidos</div>
+        <div class="card-desc">Criação, acompanhamento e status de pedidos com filtros por data, cliente e situação.</div>
+        <div class="card-footer">
+          <div class="card-tags"><span class="tag">CRUD</span><span class="tag">Filtros</span><span class="tag">Status</span></div>
+          <span class="open-btn">Abrir ▶</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="wireframes/tela_estoque.html">
+      <div class="card-preview">
+        <span class="card-num">04</span>
+        <img src="wireframes/tela_estoque.png" alt="Controle de Estoque">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Controle de Estoque</div>
+        <div class="card-desc">Inventário de produtos com alertas de estoque mínimo, movimentações e relatórios de reposição.</div>
+        <div class="card-footer">
+          <div class="card-tags"><span class="tag">Inventário</span><span class="tag">Alertas</span><span class="tag">Relatórios</span></div>
+          <span class="open-btn">Abrir ▶</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+  <p class="section-title">⚙️ Arquitetura Técnica</p>
+
+  <div class="arch-box">
+    <h3>Stack proposta para desenvolvimento completo</h3>
+    <div class="arch-grid">
+      <div class="arch-item">
+        <div class="arch-icon">⚛️</div>
+        <div class="arch-label">Frontend</div>
+        <div class="arch-tech">React.js + Tailwind CSS</div>
+      </div>
+      <div class="arch-item">
+        <div class="arch-icon">🟩</div>
+        <div class="arch-label">Backend</div>
+        <div class="arch-tech">Node.js + Express.js</div>
+      </div>
+      <div class="arch-item">
+        <div class="arch-icon">🐘</div>
+        <div class="arch-label">Banco de Dados</div>
+        <div class="arch-tech">PostgreSQL (Supabase)</div>
+      </div>
+      <div class="arch-item">
+        <div class="arch-icon">🔐</div>
+        <div class="arch-label">Autenticação</div>
+        <div class="arch-tech">JWT + bcrypt + 2FA</div>
+      </div>
+      <div class="arch-item">
+        <div class="arch-icon">📊</div>
+        <div class="arch-label">Gráficos</div>
+        <div class="arch-tech">Chart.js</div>
+      </div>
+      <div class="arch-item">
+        <div class="arch-icon">📄</div>
+        <div class="arch-label">Relatórios</div>
+        <div class="arch-tech">jsPDF</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-title">🔗 Links do Projeto</p>
+
+  <div class="links-row">
+    <a class="link-btn github" href="https://github.com/juniocamposdev-cyber/sgi-pe_Prototipo-Faculdade" target="_blank">
+      ⬡ Repositório no GitHub
+    </a>
+  </div>
+
+</main>
+
+<footer>
+  Desenvolvido por <strong>Junio Campos</strong> · RA 202102562 · Engenharia de Software<br>
+  Empresa parceira: <strong>Moldura Cortada</strong> · Pirapora–MG · 2026<br>
+  <a href="https://github.com/juniocamposdev-cyber/sgi-pe_Prototipo-Faculdade">github.com/juniocamposdev-cyber/sgi-pe_Prototipo-Faculdade</a>
+</footer>
+
+</body>
+</html>

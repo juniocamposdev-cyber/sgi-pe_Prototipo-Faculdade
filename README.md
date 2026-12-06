@@ -18,6 +18,14 @@ Este projeto propõe o **SGI-PE**: uma aplicação web que substitui as planilha
 
 ---
 
+## 🌐 Protótipo Online
+
+> **[▶ Visualizar protótipo em execução](https://juniocamposdev-cyber.github.io/sgi-pe_Prototipo-Faculdade/)**
+
+Acesse o link acima para navegar pelas telas do sistema diretamente no navegador, sem precisar baixar nada.
+
+---
+
 ## 🖥️ Protótipo — Telas principais
 
 ### Login com autenticação 2FA
